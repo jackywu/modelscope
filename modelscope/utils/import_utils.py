@@ -429,6 +429,9 @@ class LazyImportModule(ModuleType):
         return result
 
     def __getattr__(self, name: str) -> Any:
+        if name == "__wrapped__":
+            raise AttributeError(
+                f'module {self.__name__} has no attribute {name} in packaging mode')
         if name in self._objects:
             return self._objects[name]
         if name in self._modules:
